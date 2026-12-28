@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hasnain Soomro</title>
+<meta name="claude:search" content="Personal website and portfolio of Hasnain Soomro, a computer science student. Minimal single page with projects, research, teaching and education. A control switches the page between 2, 4 and 8 bits of detail, and a drawn blue curve gets coarser or smoother to match.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Computer science student at LUMS in Lahore. Machine learning on small budgets: fewer bits, smaller chips, less data.">
+<meta property="og:title" content="Hasnain Soomro">
+<meta property="og:description" content="Computer science student at LUMS in Lahore. Machine learning on small budgets.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 11h4V5h3v3h3V3h4' fill='none' stroke='%232743e3' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Instrument;src:url(sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101113);--ink:light-dark(#16171a,#ececee);--soft:light-dark(#63666e,#9a9da6);--line:light-dark(#2743e3,#8c9dff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0 auto;max-width:792px;padding:clamp(40px,9vh,96px) 24px 72px;background:var(--bg);color:var(--ink);font:17px/1.55 Instrument,system-ui,sans-serif}
+h1{margin:0;font-size:32px;line-height:1.1;font-weight:600;letter-spacing:-.02em}
+header p{margin:14px 0 0;max-width:33em;text-wrap:pretty}
+a{color:inherit;text-decoration-color:var(--line);text-decoration-thickness:1.5px;text-underline-offset:.2em}
+a:hover{color:var(--line)}
+:focus-visible{outline:2px solid var(--line);outline-offset:3px;border-radius:2px}
+svg{display:block;width:100%;height:120px;margin:40px 0 12px;overflow:visible}
+path{fill:none;stroke:var(--line);stroke-width:1.75;stroke-linejoin:round}
+.bits{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;margin-bottom:56px;color:var(--soft);font-size:15px}
+.bits button{all:unset;box-sizing:border-box;min-height:44px;display:inline-flex;align-items:center;cursor:pointer}
+.bits button:hover{color:var(--ink)}
+.bits button[aria-pressed=true]{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:2px;text-underline-offset:.4em}
+.bits button:focus-visible{outline:2px solid var(--line)}
+.bits output{margin-left:auto;font-variant-numeric:tabular-nums}
+section{display:grid;grid-template-columns:120px minmax(0,1fr);gap:0 24px;margin-bottom:36px}
+h2{margin:0;padding:7px 0;font-size:17px;font-weight:400;color:var(--soft)}
+summary{list-style:none;cursor:pointer;padding:7px 0;text-wrap:pretty}
+summary::-webkit-details-marker{display:none}
+summary b{font-weight:600}
+summary span{color:var(--soft)}
+summary:hover b{color:var(--line)}
+details p{margin:0;padding:0 0 16px;max-width:36em;text-wrap:pretty}
+[data-bits="2"] details:not([open]) span{display:none}
+footer{display:flex;flex-wrap:wrap;gap:0 24px;padding-left:144px}
+footer a{padding:9px 0}
+[hidden]{display:none}
+@media(max-width:600px){
+section{display:block;margin-bottom:28px}
+footer{padding-left:0}
+.bits output{margin:0;flex-basis:100%}
+svg{height:96px}
+}
+</style>
+</head>
+<body>
+<header>
+<h1>Hasnain Soomro</h1>
+<p>I study computer science at LUMS in Lahore. I like machine learning on a small budget: fewer bits, smaller chips, less data. I also teach finance and maths.</p>
+</header>
+<main>
+<div id="control" hidden>
+<svg id="wave" aria-hidden="true"><path/></svg>
+<div class="bits" role="group" aria-label="Level of detail">
+<button type="button" data-set="2">2 bits</button>
+<button type="button" data-set="4">4 bits</button>
+<button type="button" data-set="8">8 bits</button>
+<output id="avg"></output>
+</div>
+</div>
+<section>
+<h2>Projects</h2>
+<div>
+<details>
+<summary><b>Crop inspection robots</b> <span>A drone and two ground robots that inspect crop rows together, in simulation.</span></summary>
+<p>My senior project, in a team of three. I built the ROS 2 and Gazebo simulation, set in a digital twin of a real field that a teammate captured as a Gaussian splat. With help from the drone, the ground robots know their position to within 7–13 cm RMS, and their depth cameras keep them on the row to within 10.5–11 cm. I also got YOLOv5 running on an Orange Pi’s neural chip at about 40 frames a second, up from about 15, by spreading it across the cores.</p>
+</details>
+<details>
+<summary><b>RL-ClipQAT</b> <span>An agent that decides how many bits each layer of a neural network deserves.</span></summary>
+<p>An actor-critic agent gives each layer of a VGG16 network 4, 6 or 8 bits. On CIFAR-10 its mix scored 84.24% at 5.75 bits on average, against 84.28% for 8 bits everywhere. Full precision scored 94.08%, so there is still ground to make up. I wrote the quantization-aware training, the environment and the baselines, in a team of three. <a href="https://github.com/hassnaincareem/quantization-via-reinforcement-learning-">Code and report</a></p>
+</details>
+<details>
+<summary><b>Drone photo deblurring</b> <span>Three restoration models, the same blurry photos, side by side.</span></summary>
+<p>One Kaggle notebook that runs NAFNet, MIMO-UNet and Restormer on drone photos so their results can be compared directly. <a href="https://github.com/hassnaincareem/unet-models">Code</a></p>
+</details>
+<details>
+<summary><b>When Markets Panic</b> <span>Does gloomy news predict a volatile market? Less than you would hope.</span></summary>
+<p>A group project that scored about 53,000 financial headlines and tested them against the 2018–2020 volatility of six US assets. Negative news did come with higher volatility, but the link stopped being significant once past volatility was accounted for.</p>
+</details>
+<details>
+<summary><b>SoftReLLIF</b> <span>A smoother activation function, borrowed from spiking networks.</span></summary>
+<p>An independent project. I trained a PPO actor-critic on CartPole using an activation inspired by the way spiking neurons fire.</p>
+</details>
+<details>
+<summary><b>Hashwift</b> <span>A website for restaurants that want to take orders on WhatsApp.</span></summary>
+<p>The marketing site for a planned ordering service in Lahore, with an order demo and a calculator for what delivery-app commission costs. Built with Rayan Kamran. <a href="https://github.com/RayanKamran/Hashwift">Code</a></p>
+</details>
+</div>
+</section>
+<section>
+<h2>Research</h2>
+<div>
+<details>
+<summary><b>Women in unions</b> <span>Directed research on the unionisation of female workers in Pakistan.</span></summary>
+<p>An economics research course at LUMS, supervised by Prof. Yushma Umer.</p>
+</details>
+</div>
+</section>
+<section>
+<h2>Teaching</h2>
+<div>
+<details>
+<summary><b>Principles of Finance</b> <span>Teaching assistant at LUMS since August 2026.</span></summary>
+<p>Weekly office hours and grading, covering capital budgeting, asset valuation, risk and corporate finance.</p>
+</details>
+<details>
+<summary><b>Algorithms</b> <span>Teaching assistant at LUMS, spring 2026.</span></summary>
+<p>I led recitations and marked assignments on divide and conquer, dynamic programming, graphs and proofs.</p>
+</details>
+<details>
+<summary><b>Maths tutoring</b> <span>O-Level and A-Level students, since 2022.</span></summary>
+<p>Additional Mathematics and Further Mathematics, independently and through Find Your Tutor, a UK company.</p>
+</details>
+</div>
+</section>
+<section>
+<h2>Education</h2>
+<div>
+<details>
+<summary><b>LUMS, Lahore</b> <span>BS Computer Science with a minor in Economics, 2023–2027.</span></summary>
+<p>Dean’s Honour List in 2023–24 and 2024–25.</p>
+</details>
+<details>
+<summary><b>Karachi Grammar School</b> <span>A-Levels, 2021–2023. Three A*s and an A.</span></summary>
+<p>Mathematics, Further Mathematics, Physics and Economics.</p>
+</details>
+<details>
+<summary><b>Beaconhouse, Jubilee Campus</b> <span>O-Levels, finished 2021. Eight A*s and three As.</span></summary>
+<p>Valedictorian, and vice captain of the school football team.</p>
+</details>
+</div>
+</section>
+</main>
+<footer>
+<a href="mailto:27100369@lums.edu.pk">27100369@lums.edu.pk</a>
+<a href="https://github.com/hassnaincareem">GitHub</a>
+<a href="https://www.linkedin.com/in/muhammad-hasnain-karim-soomro-978578259">LinkedIn</a>
+</footer>
+<script>
+{
+// The page is quantized: 2 bits shows names, 4 adds a line, 8 opens everything.
+// Each entry owns one stretch of the curve, drawn at that entry's own precision.
+const root = document.documentElement;
+const items = [...document.querySelectorAll('details')];
+const buttons = [...document.querySelectorAll('[data-set]')];
+const svg = document.getElementById('wave');
+const path = svg.querySelector('path');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const holds = {2: 3, 4: 9, 8: 400}; // samples per stretch
+let page = 4, shown = [], frame = 0;
+
+const bitsOf = d => d.open ? 8 : Math.min(page, 4);
+const signal = t => .5 + .27 * Math.sin(t * 8.2 + .6) + .15 * Math.sin(t * 19 + 1) + .07 * Math.sin(t * 41);
+
+function target(width) {
+  return Array.from({length: width + 1}, (_, x) => {
+    const pos = Math.min(x / width * items.length, items.length - 1e-6);
+    const i = Math.floor(pos), bits = bitsOf(items[i]), n = holds[bits], steps = 2 ** bits - 1;
+    const t = (i + (Math.floor((pos - i) * n) + .5) / n) / items.length;
+    return Math.round(signal(t) * steps) / steps;
+  });
+}
+
+function draw(animate) {
+  const width = Math.round(svg.clientWidth), height = svg.clientHeight;
+  if (!width) return;
+  const to = target(width), from = shown.length === to.length ? shown : to;
+  const start = performance.now(), length = animate && !still.matches ? 320 : 0;
+  cancelAnimationFrame(frame);
+  const tick = now => {
+    const p = length ? Math.min(1, Math.max(0, (now - start) / length)) : 1, e = 1 - (1 - p) ** 3;
+    shown = to.map((y, x) => from[x] + (y - from[x]) * e);
+    path.setAttribute('d', 'M' + shown.map((y, x) => x + ' ' + (height * (1 - y)).toFixed(1)).join('L'));
+    if (p < 1) frame = requestAnimationFrame(tick);
+  };
+  tick(start);
+}
+
+function update(animate) {
+  root.dataset.bits = page;
+  const mean = items.reduce((sum, d) => sum + bitsOf(d), 0) / items.length;
+  const mixed = items.some(d => bitsOf(d) !== page);
+  for (const b of buttons) b.setAttribute('aria-pressed', !mixed && +b.dataset.set === page);
+  document.getElementById('avg').textContent = mixed ? mean.toFixed(1) + ' bits on average' : page === 8 ? 'Everything is open' : 'Open a line to give it more bits';
+  draw(animate);
+}
+
+for (const b of buttons) b.addEventListener('click', () => {
+  page = +b.dataset.set;
+  for (const d of items) d.open = page === 8;
+  update(true);
+});
+for (const d of items) d.addEventListener('toggle', () => update(true));
+document.getElementById('control').hidden = false;
+const resize = new ResizeObserver(() => draw(false));
+resize.observe(svg);
+update(false);
+}
+</script>
+</body>
+</html>
